@@ -242,6 +242,6 @@ class DbCharTest extends DbTestTableTester {
         var resultMapping = TgResultMapping.ofSingle(String.class);
         var tm = createTransactionManagerOcc(session);
         String result = tm.executeAndFindRecord(sql, resultMapping).get();
-        assertEquals(expected, result); // TODO assertEquals(toString(expected), result);
+        assertEquals(toString(expected), result);
     }
 }
