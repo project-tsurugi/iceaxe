@@ -70,11 +70,15 @@ public class DbIceaxeObjectFactoryTest extends DbTestTableTester {
         }
         {
             var path = factory.createTempFilePath();
-            Files.write(path, new byte[] { 1, 2, 3 });
-            var blob = factory.createBlob(path, TgLobPersistenceType.MEMORY);
+            try {
+                Files.write(path, new byte[] { 1, 2, 3 });
+                var blob = factory.createBlob(path, TgLobPersistenceType.MEMORY);
 
-            assertNull(blob.getPath());
-            assertArrayEquals(new byte[] { 1, 2, 3 }, blob.readAllBytes());
+                assertNull(blob.getPath());
+                assertArrayEquals(new byte[] { 1, 2, 3 }, blob.readAllBytes());
+            } finally {
+                Files.deleteIfExists(path);
+            }
         }
     }
 
@@ -204,11 +208,15 @@ public class DbIceaxeObjectFactoryTest extends DbTestTableTester {
         }
         {
             var path = factory.createTempFilePath();
-            Files.write(path, "abc".getBytes());
-            var clob = factory.createClob(path, TgLobPersistenceType.MEMORY);
+            try {
+                Files.write(path, "abc".getBytes());
+                var clob = factory.createClob(path, TgLobPersistenceType.MEMORY);
 
-            assertNull(clob.getPath());
-            assertEquals("abc", clob.readString());
+                assertNull(clob.getPath());
+                assertEquals("abc", clob.readString());
+            } finally {
+                Files.deleteIfExists(path);
+            }
         }
     }
 
