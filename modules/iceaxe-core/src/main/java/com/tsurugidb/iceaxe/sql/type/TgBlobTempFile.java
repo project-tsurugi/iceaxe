@@ -55,6 +55,8 @@ public class TgBlobTempFile implements TgBlob {
     }
 
     @Override
+    @Deprecated(since = "1.16.0", forRemoval = true)
+    @SuppressWarnings("removal")
     public boolean isDeleteOnExecuteFinished() {
         return this.deleteOnExecuteFinished;
     }
