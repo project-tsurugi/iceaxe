@@ -6,7 +6,7 @@ dependencies {
     dbtestImplementation project(':iceaxe-core')
     dbtestImplementation "com.tsurugidb.tsubakuro:tsubakuro-kvs:${tsubakuroVersion}"
     dbtestImplementation "com.tsurugidb.tsubakuro:tsubakuro-debug:${tsubakuroVersion}"
-    dbtestImplementation "ch.qos.logback:logback-classic:1.2.3"
+    dbtestImplementation "ch.qos.logback:logback-classic:1.5.38"
 }
 
 tasks.named('dbtest') {
