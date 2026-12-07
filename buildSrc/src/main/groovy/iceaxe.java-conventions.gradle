@@ -3,7 +3,7 @@ plugins {
     id 'checkstyle'
 
     id 'com.github.spotbugs'
-    id 'com.github.hierynomus.license'
+    id 'com.diffplug.spotless'
 }
 
 group = 'com.tsurugidb.iceaxe'
@@ -160,9 +160,17 @@ task showTsubakuroManifest {
     }
 }
 
-license {
+spotless {
     def confDir = 'buildSrc/src/main/resources'
-    header = rootProject.file("$confDir/source-header.txt")
-    mapping('java', 'SLASHSTAR_STYLE')
-    include('**/*.java')
+    def headerLines = rootProject.file("$confDir/source-header.txt").readLines()
+    def header = '/*\n' + headerLines.collect { it.empty ? ' *' : " * $it" }.join('\n') + '\n */'
+    lineEndings = 'PRESERVE'
+    java {
+        target 'src/*/java/**/*.java'
+        licenseHeader(header)
+    }
+    format 'packageInfo', {
+        target 'src/*/java/**/package-info.java'
+        licenseHeader(header, '/\\*\\*|package ')
+    }
 }
