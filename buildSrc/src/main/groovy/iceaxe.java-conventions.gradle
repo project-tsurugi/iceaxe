@@ -40,7 +40,7 @@ configurations.all {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(11)
+        languageVersion = JavaLanguageVersion.of(17)
     }
     withSourcesJar()
     withJavadocJar()
@@ -105,6 +105,7 @@ spotbugsDbtest.enabled = false
 javadoc.failOnError = false
 
 tasks.withType(JavaCompile) { task ->
+    task.options.release = 11
     task.options.encoding = 'UTF-8'
 }
 
