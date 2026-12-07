@@ -18,6 +18,6 @@ spotbugs {
 }
 
 javadoc {
-    title "Tsurugi Iceaxe ${project.version} API"
+    title = "Tsurugi Iceaxe ${project.version} API"
     options.overview = 'src/main/javadoc/overview.html'
 }

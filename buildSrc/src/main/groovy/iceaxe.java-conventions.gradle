@@ -22,7 +22,7 @@ if (hasProperty('mavenLocal')) {
 } else {
     repositories {
         maven {
-            url 'https://central.sonatype.com/repository/maven-snapshots/'
+            url = 'https://central.sonatype.com/repository/maven-snapshots/'
             content {
                 includeGroupByRegex 'com\\.tsurugidb.*'
             }
@@ -127,9 +127,9 @@ tasks.named('test') {
     useJUnitPlatform()
 
     testLogging {
-        showStandardStreams true
+        showStandardStreams = true
         events 'started', 'skipped', 'passed', 'failed'
-        exceptionFormat 'full'
+        exceptionFormat = 'full'
     }
 }
 
@@ -144,9 +144,9 @@ tasks.register('dbtest', Test) {
     useJUnitPlatform()
 
     testLogging {
-        showStandardStreams true
+        showStandardStreams = true
         events 'started', 'skipped', 'passed', 'failed'
-        exceptionFormat 'full'
+        exceptionFormat = 'full'
     }
 }
 
@@ -162,7 +162,7 @@ task showTsubakuroManifest {
 
 license {
     def confDir = 'buildSrc/src/main/resources'
-    header rootProject.file("$confDir/source-header.txt")
+    header = rootProject.file("$confDir/source-header.txt")
     mapping('java', 'SLASHSTAR_STYLE')
     include('**/*.java')
 }
