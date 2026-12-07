@@ -30,6 +30,7 @@ import com.tsurugidb.tsubakuro.exception.ServerException;
 @SuppressWarnings("serial")
 public class TsurugiIOException extends IOException implements TsurugiDiagnosticCodeProvider {
 
+    /** diagnostic code (null if not resolved yet) */
     private Optional<DiagnosticCode> diagnosticCode;
 
     /**

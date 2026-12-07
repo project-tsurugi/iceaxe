@@ -30,8 +30,11 @@ import com.tsurugidb.iceaxe.util.IceaxeInternal;
 @SuppressWarnings("serial")
 public class TsurugiTmIOException extends TsurugiIOException {
 
+    /** transaction */
     private final TsurugiTransaction transaction;
+    /** transaction status */
     private final TgTxStatus status;
+    /** next transaction manager option */
     private final TgTmTxOption nextTmOption;
 
     /**

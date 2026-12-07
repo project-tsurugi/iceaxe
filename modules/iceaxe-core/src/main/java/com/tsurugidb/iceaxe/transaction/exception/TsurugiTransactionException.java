@@ -36,11 +36,17 @@ import com.tsurugidb.tsubakuro.exception.ServerException;
 @SuppressWarnings("serial")
 public class TsurugiTransactionException extends Exception implements TsurugiDiagnosticCodeProvider {
 
+    /** transaction */
     private TsurugiTransaction transaction;
+    /** transaction method */
     private TgTxMethod txMethod;
+    /** iceaxe transaction execute id */
     private int iceaxeTxExecuteId;
+    /** SQL definition */
     private TsurugiSql sqlDefinition;
+    /** SQL parameter */
     private Object sqlParameter;
+    /** SQL result */
     private TsurugiSqlResult sqlResult;
 
     /**
