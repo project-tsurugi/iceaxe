@@ -6,3 +6,8 @@ dependencies {
     implementation project(':iceaxe-core')
     implementation "ch.qos.logback:logback-classic:1.5.38"
 }
+
+javadoc {
+    // examples are sample code: do not require comments on every public member
+    options.addBooleanOption('Xdoclint:all,-missing', true)
+}
