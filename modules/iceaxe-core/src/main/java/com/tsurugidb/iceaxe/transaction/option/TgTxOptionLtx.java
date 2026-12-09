@@ -56,7 +56,7 @@ public class TgTxOptionLtx extends AbstractTgTxOptionLong<TgTxOptionLtx> {
      * @param includeDDl {@code true} if include DDL
      * @return this
      */
-    public TgTxOptionLtx includeDdl(boolean includeDDl) {
+    public synchronized TgTxOptionLtx includeDdl(boolean includeDDl) {
         this.includeDdl = includeDDl;
         resetTransactionOption();
         return this;

@@ -22,5 +22,26 @@
     </Or>
     <Method name="fillFrom" />
   </Match>
+  <Match>
+    <Or>
+      <Bug pattern="USO_UNSAFE_METHOD_SYNCHRONIZATION" />
+      <Bug pattern="CT_CONSTRUCTOR_THROW" />
+    </Or>
+  </Match>
+  <Match>
+    <Bug pattern="AT_STALE_THREAD_WRITE_OF_PRIMITIVE" />
+    <Or>
+      <Class name="com.tsurugidb.iceaxe.sql.result.TsurugiQueryResult$TsurugiQueryResultIterator" />
+      <Class name="com.tsurugidb.iceaxe.transaction.TsurugiTransaction" />
+    </Or>
+  </Match>
+  <Match>
+    <Bug pattern="HSM_HIDING_METHOD" />
+    <Or>
+      <Class name="com.tsurugidb.iceaxe.sql.parameter.mapping.TgEntityParameterMapping" />
+      <Class name="com.tsurugidb.iceaxe.sql.result.mapping.TgEntityResultMapping" />
+    </Or>
+    <Method name="of" />
+  </Match>
 
 </FindBugsFilter>

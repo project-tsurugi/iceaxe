@@ -65,7 +65,7 @@ public abstract class AbstractTgTxOption<T extends AbstractTgTxOption<T>> implem
      * @param rollback {@code true} if rollback on transaction close
      * @since 1.9.0
      */
-    public void setRollbackOnTransactionClose(boolean rollback) {
+    public synchronized void setRollbackOnTransactionClose(boolean rollback) {
         this.rollbackOnTransactionClose = rollback;
     }
 

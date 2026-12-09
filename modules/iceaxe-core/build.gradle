@@ -13,10 +13,6 @@ dependencies {
     testImplementation "ch.qos.logback:logback-classic:1.5.38"
 }
 
-spotbugs {
-    excludeFilter = file("$projectDir/config/spotbugs/spotbugsExclude.xml")
-}
-
 javadoc {
     title = "Tsurugi Iceaxe ${project.version} API"
     options.overview = 'src/main/javadoc/overview.html'
