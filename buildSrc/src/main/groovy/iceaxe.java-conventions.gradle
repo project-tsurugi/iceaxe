@@ -81,10 +81,6 @@ checkstyle {
     }
 }
 
-spotbugs {
-    toolVersion = '4.8.2'
-}
-
 spotbugsMain {
     reports {
         xml {
